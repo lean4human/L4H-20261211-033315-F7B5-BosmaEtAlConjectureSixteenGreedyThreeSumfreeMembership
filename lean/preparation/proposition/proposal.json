@@ -1,0 +1,104 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $g\\ge 2$, let $S_{1,g,g+1}=(a_n)_{n\\ge 1}$ start with $1,g,g+1$.",
+      "id": "seed-domain",
+      "lean_fragment": "let greedyPrefix (g : Nat) : Nat → List Nat :=\n      Nat.rec [g + 1, g, 1] fun _ s =>\n        have hnext :\n            ∃ n : Nat, s.headD 0 < n ∧\n              ¬ (∃ x ∈ s, ∃ y ∈ s, ∃ w ∈ s, x < y ∧ y < w ∧ x + y + w = n) := by\n          refine ⟨3 * s.sum + s.headD 0 + 1, by omega, ?_⟩\n          rintro ⟨x, hx, y, hy, w, hw, _, _, hsum⟩\n          have hx_le := List.le_sum_of_mem hx\n          have hy_le := List.le_sum_of_mem hy\n          have hw_le := List.le_sum_of_mem hw\n          omega\n        Nat.find hnext :: s\n    ∀ g : Nat, 2 ≤ g →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n>3$, take $a_n$ to be the least positive integer greater than $a_{n-1}$ that is not the sum of three distinct earlier terms.",
+      "id": "least-next-distinct",
+      "lean_fragment": "Nat.rec [g + 1, g, 1] fun _ s =>\n        have hnext :\n            ∃ n : Nat, s.headD 0 < n ∧\n              ¬ (∃ x ∈ s, ∃ y ∈ s, ∃ w ∈ s, x < y ∧ y < w ∧ x + y + w = n) := by\n          refine ⟨3 * s.sum + s.headD 0 + 1, by omega, ?_⟩\n          rintro ⟨x, hx, y, hy, w, hw, _, _, hsum⟩\n          have hx_le := List.le_sum_of_mem hx\n          have hy_le := List.le_sum_of_mem hy\n          have hw_le := List.le_sum_of_mem hw\n          omega\n        Nat.find hnext :: s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every positive integer $z$ the following equivalence holds.\n\n$$z\\in S_{1,g,g+1}\\quad\\Longleftrightarrow\\quad z\\in\\{1,2g+1,6g+1\\}\\quad\\text{or}\\quad z\\bmod(10g+3)\\in\\bigl([g,2g]\\cup[6g+2,7g+1]\\bigr).$$",
+      "id": "membership-iff",
+      "lean_fragment": "let m := 10 * g + 3\n      (∀ z : Nat, 0 < z →\n        ((∃ n : Nat, z ∈ greedyPrefix g n) ↔\n          z = 1 ∨ z = 2 * g + 1 ∨ z = 6 * g + 1 ∨\n          (g ≤ z % m ∧ z % m ≤ 2 * g) ∨\n          (6 * g + 2 ≤ z % m ∧ z % m ≤ 7 * g + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, after the first $g+4$ terms the sequence of residues modulo $10g+3$ has period $2g+1$. Thus $a_{n+2g+1}\\bmod(10g+3)=a_n\\bmod(10g+3)$ for every $n>g+4$.",
+      "id": "residue-period",
+      "lean_fragment": "(∀ n : Nat, g + 1 < n →\n        (greedyPrefix g (n + (2 * g + 1))).headD 0 % m =\n          (greedyPrefix g n).headD 0 % m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The intervals contain all integers between and including their endpoints. Use the least nonnegative residues. Sequence indices start at one.",
+      "id": "conventions",
+      "lean_fragment": "∀ g : Nat, 2 ≤ g →\n      let m := 10 * g + 3\n      (∀ z : Nat, 0 < z →\n        ((∃ n : Nat, z ∈ greedyPrefix g n) ↔\n          z = 1 ∨ z = 2 * g + 1 ∨ z = 6 * g + 1 ∨\n          (g ≤ z % m ∧ z % m ≤ 2 * g) ∨\n          (6 * g + 2 ≤ z % m ∧ z % m ≤ 7 * g + 1))) ∧\n      (∀ n : Nat, g + 1 < n →\n        (greedyPrefix g (n + (2 * g + 1))).headD 0 % m =\n          (greedyPrefix g n).headD 0 % m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the literal least-next-entry rule excluding sums of three distinct earlier values. It asks for a complete two-way membership characterization by three exceptions and two inclusive residue intervals, and a residue period of twice the second seed plus one after the first second-seed-plus-four terms.",
+      "credit": "Wieb Bosma, René Bruin, Robbert Fokkink, Jonathan Grube, Anniek Reuijl and Thian Tromp posed Conjecture 16 in Using Walnut to Solve Problems from the OEIS in 2025. Daan van Berkel and Wieb Bosma give a written solution in Theorem 17 of On t-sumfree sequences and credit an earlier independent proof by Orion Shtrezi.",
+      "motivation": "The six authors used Walnut to prove individual cases and posed a uniform conjecture about greedy three-sumfree sequences whose last two seeds are consecutive and whose second seed is at least two.",
+      "statement": "For each integer $g\\ge 2$, let $S_{1,g,g+1}=(a_n)_{n\\ge 1}$ start with $1,g,g+1$. For every $n>3$, take $a_n$ to be the least positive integer greater than $a_{n-1}$ that is not the sum of three distinct earlier terms.\n\nShow that for every positive integer $z$ the following equivalence holds.\n\n$$z\\in S_{1,g,g+1}\\quad\\Longleftrightarrow\\quad z\\in\\{1,2g+1,6g+1\\}\\quad\\text{or}\\quad z\\bmod(10g+3)\\in\\bigl([g,2g]\\cup[6g+2,7g+1]\\bigr).$$\n\nIn particular, after the first $g+4$ terms the sequence of residues modulo $10g+3$ has period $2g+1$. Thus $a_{n+2g+1}\\bmod(10g+3)=a_n\\bmod(10g+3)$ for every $n>g+4$.",
+      "title": "Bosma et al.’s Conjecture 16 on greedy three-sumfree sequences with consecutive last seeds"
+    },
+    "zh": {
+      "contribution": "目标形式化逐项选取最小可行正整数、排除三个互异先前项之和的递推。它要求刻画全部正整数成员的双向等价条件，包括三个例外值与两个闭余数区间，并规定略去第二个种子加四项后，余数列以第二个种子的两倍加一为周期。",
+      "credit": "Wieb Bosma、René Bruin、Robbert Fokkink、Jonathan Grube、Anniek Reuijl 和 Thian Tromp 在二零二五年的 Using Walnut to Solve Problems from the OEIS 中提出猜想十六。Daan van Berkel 和 Wieb Bosma 在 On t-sumfree sequences 的定理十七中给出文献解答，并明确归功于 Orion Shtrezi 的较早独立证明。",
+      "motivation": "原刊六位作者使用 Walnut 验证了若干具体的贪心三项无和数列，继而提出统一猜想，刻画末两个种子相邻且第二个种子至少为二的整个数列族。",
+      "statement": "对每个整数 $g\\ge 2$，令 $S_{1,g,g+1}=(a_n)_{n\\ge 1}$ 的前三项为 $1,g,g+1$。对每个 $n>3$，取 $a_n$ 为所有大于 $a_{n-1}$ 且无法表示为三个互异的先前项之和的正整数中最小的一个。\n\n证明下列等价式对每个正整数 $z$ 都成立。\n\n$$z\\in S_{1,g,g+1}\\quad\\Longleftrightarrow\\quad z\\in\\{1,2g+1,6g+1\\}\\quad\\text{或}\\quad z\\bmod(10g+3)\\in\\bigl([g,2g]\\cup[6g+2,7g+1]\\bigr).$$\n\n特别地，略去前 $g+4$ 项后，逐项模 $10g+3$ 所得的余数列以 $2g+1$ 为周期。也就是说，对每个 $n>g+4$ 都有 $a_{n+2g+1}\\bmod(10g+3)=a_n\\bmod(10g+3)$。",
+      "title": "Bosma 等人关于末两个种子相邻的贪心三项无和数列的猜想 16"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033315-F7B5-BosmaEtAlConjectureSixteenGreedyThreeSumfreeMembership",
+  "review_scope": {
+    "boundary_cases": "The parameter two is included, the four residue endpoints are included, and the first periodic comparison corresponds to entry g plus five.",
+    "correspondence": {
+      "conclusion": "Membership is equivalent to one of the three exceptional values or a remainder in either closed interval. The tail repeats modulo the specified modulus with the specified shift.",
+      "correspondence": "The first conjunction is the complete printed member equivalence, and the second is its explicit residue periodicity consequence. Recursion count is three less than the one-based entry index.",
+      "definitions": "The reverse chronological list begins with the prescribed seeds. Each step selects the least larger natural number avoiding sums of three distinct earlier values.",
+      "hypotheses": "Every integer g at least two is allowed and the last two seeds differ by exactly one. Membership is tested for every positive integer.",
+      "reviewer": "site-review-Cl3HmjlydI4cABrXZNqRHYOj4VQrmg2tEqnvKQ3WVr0",
+      "scope": "Conjecture 16 is independently numbered. Conjecture 17 has last seed gap at least two and is explicitly distinguished in Remarks 18. Theorem 15 covers only three cases of Conjecture 16.",
+      "source_statement": "Using Walnut to Solve Problems from the OEIS, section 5, Conjecture 16 on printed page 18 and its immediate periodicity sentence, with the greedy rule on page 16 and seed notation on page 17."
+    },
+    "dependencies": "The target imports Mathlib only. Nat.find uses a witness argument for availability of a next entry. The characteristic formula and periodicity remain obligations.",
+    "domains": "Natural numbers with the stated parameter and membership bounds model the positive integer domains. All residue computations have a positive modulus.",
+    "nonvacuity": "The seed list is explicit and each extension has a feasible candidate above the sum of any three list members. This supplies a total sequence without assuming its characterization.",
+    "preparer": "site-publication-9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
+    "reviewer": "site-review-Cl3HmjlydI4cABrXZNqRHYOj4VQrmg2tEqnvKQ3WVr0",
+    "source_sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8",
+    "target_digest": "d6490ae26789c063fa4fc8139a73857ddb3125bc8a0d032c78526e2c1ee481c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wieb Bosma",
+      "René Bruin",
+      "Robbert Fokkink",
+      "Jonathan Grube",
+      "Anniek Reuijl",
+      "Thian Tromp"
+    ],
+    "locator": "Section 5, Conjecture 16 on printed page 18. The greedy rule is on page 16 and the seed notation is on page 17.",
+    "path": "README.md",
+    "prior_credit": "Bosma, Bruin, Fokkink, Grube, Reuijl, and Tromp posed the membership characterization in Conjecture 16. Van Berkel and Bosma give a written proof in Theorem 17 of On t-sumfree sequences and cite an earlier independent proof by Orion Shtrezi.",
+    "revision": "9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
+    "sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8"
+  },
+  "source_digest": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8",
+  "sources": {
+    "README.md": {
+      "sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let greedyPrefix (g : Nat) : Nat → List Nat :=\n      Nat.rec [g + 1, g, 1] fun _ s =>\n        have hnext :\n            ∃ n : Nat, s.headD 0 < n ∧\n              ¬ (∃ x ∈ s, ∃ y ∈ s, ∃ w ∈ s, x < y ∧ y < w ∧ x + y + w = n) := by\n          refine ⟨3 * s.sum + s.headD 0 + 1, by omega, ?_⟩\n          rintro ⟨x, hx, y, hy, w, hw, _, _, hsum⟩\n          have hx_le := List.le_sum_of_mem hx\n          have hy_le := List.le_sum_of_mem hy\n          have hw_le := List.le_sum_of_mem hw\n          omega\n        Nat.find hnext :: s\n    ∀ g : Nat, 2 ≤ g →\n      let m := 10 * g + 3\n      (∀ z : Nat, 0 < z →\n        ((∃ n : Nat, z ∈ greedyPrefix g n) ↔\n          z = 1 ∨ z = 2 * g + 1 ∨ z = 6 * g + 1 ∨\n          (g ≤ z % m ∧ z % m ≤ 2 * g) ∨\n          (6 * g + 2 ≤ z % m ∧ z % m ≤ 7 * g + 1))) ∧\n      (∀ n : Nat, g + 1 < n →\n        (greedyPrefix g (n + (2 * g + 1))).headD 0 % m =\n          (greedyPrefix g n).headD 0 % m)\n",
+    "state": "preparing",
+    "target_digest": "d6490ae26789c063fa4fc8139a73857ddb3125bc8a0d032c78526e2c1ee481c1"
+  },
+  "target_id": "proposition"
+}
