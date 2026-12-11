@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-033315-F7B5-BosmaEtAlConjectureSixteenGreedyThreeSumfreeMembership",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $g\\ge 2$, let $S_{1,g,g+1}=(a_n)_{n\\ge 1}$ start with $1,g,g+1$. For every $n>3$, take $a_n$ to be the least positive integer greater than $a_{n-1}$ that is not the sum of three distinct earlier terms.\n\nShow that for every positive integer $z$ the following equivalence holds.\n\n$$z\\in S_{1,g,g+1}\\quad\\Longleftrightarrow\\quad z\\in\\{1,2g+1,6g+1\\}\\quad\\text{or}\\quad z\\bmod(10g+3)\\in\\bigl([g,2g]\\cup[6g+2,7g+1]\\bigr).$$\n\nIn particular, after the first $g+4$ terms the sequence of residues modulo $10g+3$ has period $2g+1$. Thus $a_{n+2g+1}\\bmod(10g+3)=a_n\\bmod(10g+3)$ for every $n>g+4$.",
+          "title": "Bosma et al.’s Conjecture 16 on greedy three-sumfree sequences with consecutive last seeds",
+          "value": "The characterization determines every term in every sequence in this family. It identifies the initial exceptions and gives an explicit modulus and period for the residue sequence."
+        },
+        "zh": {
+          "statement": "对每个整数 $g\\ge 2$，令 $S_{1,g,g+1}=(a_n)_{n\\ge 1}$ 的前三项为 $1,g,g+1$。对每个 $n>3$，取 $a_n$ 为所有大于 $a_{n-1}$ 且无法表示为三个互异的先前项之和的正整数中最小的一个。\n\n证明下列等价式对每个正整数 $z$ 都成立。\n\n$$z\\in S_{1,g,g+1}\\quad\\Longleftrightarrow\\quad z\\in\\{1,2g+1,6g+1\\}\\quad\\text{或}\\quad z\\bmod(10g+3)\\in\\bigl([g,2g]\\cup[6g+2,7g+1]\\bigr).$$\n\n特别地，略去前 $g+4$ 项后，逐项模 $10g+3$ 所得的余数列以 $2g+1$ 为周期。也就是说，对每个 $n>g+4$ 都有 $a_{n+2g+1}\\bmod(10g+3)=a_n\\bmod(10g+3)$。",
+          "title": "Bosma 等人关于末两个种子相邻的贪心三项无和数列的猜想 16",
+          "value": "该刻画确定了这一族数列的全部项，列出了初始的例外项，并明确给出了余数列的模数和周期。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wieb Bosma",
+          "René Bruin",
+          "Robbert Fokkink",
+          "Jonathan Grube",
+          "Anniek Reuijl",
+          "Thian Tromp"
+        ],
+        "locator": "Section 5, Conjecture 16 on printed page 18. The greedy rule is on page 16 and the seed notation is on page 17.",
+        "path": "README.md",
+        "prior_credit": "Bosma, Bruin, Fokkink, Grube, Reuijl, and Tromp posed the membership characterization in Conjecture 16. Van Berkel and Bosma give a written proof in Theorem 17 of On t-sumfree sequences and cite an earlier independent proof by Orion Shtrezi.",
+        "revision": "9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
+        "sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8"
+      },
+      "state": "preparing",
+      "target_digest": "d6490ae26789c063fa4fc8139a73857ddb3125bc8a0d032c78526e2c1ee481c1"
+    }
+  }
 }
