@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum parameter two yields the seeds one, two, three, the specific case in Theorem 15.",
+      "clause": "seed-domain",
+      "conclusion": "Recursion count zero represents the three-entry prefix. Adding an entry to its front extends the sequence chronologically.",
+      "definitions": "The initial reverse list contains the entries one, g and g plus one in reverse chronological order.",
+      "dependencies": "The seed construction uses only natural arithmetic, the list constructor and Mathlib recursion.",
+      "hypotheses": "The bound on g ensures the three seeds are positive, strictly increasing and pairwise distinct.",
+      "nonvacuity": "The parameter two is admissible and the seed list is a concrete nonempty list.",
+      "quantifiers": "The parameter ranges universally over natural numbers at least two, exactly the integer range in Conjecture 16.",
+      "scope_and_credit": "Page 17 defines the seed notation. Page 18 Conjecture 16 specifies this exact family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the preceding value is g plus one. Each step keeps the list nonempty and strictly increases its head.",
+      "clause": "least-next-distinct",
+      "conclusion": "Nat.find selects the least natural candidate satisfying the lower bound and triple-sum exclusion. Cons extends the reverse prefix.",
+      "definitions": "The test excludes three ordered distinct values from the prefix. Strict increase makes this equivalent to three distinct earlier indices.",
+      "dependencies": "The existence argument uses the natural list-sum membership bound and arithmetic, independent of the conjectured characterization.",
+      "hypotheses": "The candidate must exceed the preceding term, which is the head of the nonempty reverse list, hence must be positive.",
+      "nonvacuity": "A candidate larger than three times the list sum and its head exists, since every natural member is bounded by that sum.",
+      "quantifiers": "Each natural recursion count specifies the next term, covering all one-based indices larger than three.",
+      "scope_and_credit": "Page 16 of the six-author paper specifies the same least admissible integer and distinct earlier indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of both intervals are included, exceptions are literal equalities, and the parameter two is included.",
+      "clause": "membership-iff",
+      "conclusion": "The right side has three exact exceptional values one, twice g plus one, six times g plus one, or a remainder in either closed interval from g to twice g or from six times g plus two to seven times g plus one.",
+      "definitions": "Occurrence anywhere in the sequence is existence of a prefix containing the value. The modulus is ten times g plus three.",
+      "dependencies": "Natural remainder for the positive modulus provides the required representative. The recurrence never assumes that membership formula.",
+      "hypotheses": "The parameter bound and positive membership argument match the source. There is no additional size or residue hypothesis.",
+      "nonvacuity": "The recurrence defines actual prefixes and the equivalence requires both inclusion of all prescribed members and exclusion of every other positive integer.",
+      "quantifiers": "The equivalence is asserted for every parameter at least two and every positive integer tested for membership.",
+      "scope_and_credit": "Page 18 Conjecture 16 has exactly the same formula. Later Theorem 17 of Van Berkel and Bosma repeats it and credits Shtrezi.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required recursion count is g plus two, representing one-based entry g plus five.",
+      "clause": "residue-period",
+      "conclusion": "The equality compares the two heads modulo ten times g plus three, at the specified period of twice g plus one.",
+      "definitions": "The head at recursion count n is one-based sequence term n plus three. The increase in count equals the increase in source index.",
+      "dependencies": "Both heads belong to the same explicit recurrence and use the same modulus established in the membership clause.",
+      "hypotheses": "The condition on recursion count is exactly the source threshold of a one-based term index strictly greater than g plus four.",
+      "nonvacuity": "The cutoff is finite, the period is positive and recursion is total, so the equality covers a nonempty infinite tail.",
+      "quantifiers": "Every recursion count greater than g plus one is compared with the count increased by twice g plus one.",
+      "scope_and_credit": "The residue periodicity is the explicit consequence printed immediately after Conjecture 16 on page 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Remainder zero belongs to neither interval and is no exceptional member. Recursion counts zero and one represent entries three and four.",
+      "clause": "conventions",
+      "conclusion": "The formula includes all four interval endpoints and all three exact exceptions. The period equality accounts for the one-based index shift.",
+      "definitions": "The two intervals are closed integer intervals, the modulus is positive and Nat.mod gives the least nonnegative remainder.",
+      "dependencies": "All calculations use natural addition, multiplication, order and remainder, which agree with integer arithmetic on this domain.",
+      "hypotheses": "The seed and parameter bounds ensure an increasing positive sequence and an ordinary remainder operation.",
+      "nonvacuity": "The intervals lie in the modulus range and have respectively g plus one and g elements. Every allowed parameter defines a total greedy sequence.",
+      "quantifiers": "The natural domains with the displayed lower bounds are equivalent to the source positive integer domains.",
+      "scope_and_credit": "These conventions explain the original sets and indices on pages 16 through 18 and add no new mathematical condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e83085edcf8a88271f4f2bc6da4170377755bf7d951765d657609918bc93e90f",
+  "repository": "lean4human/L4H-20261211-033315-F7B5-BosmaEtAlConjectureSixteenGreedyThreeSumfreeMembership",
+  "reviewer_operation": "site-review-Cl3HmjlydI4cABrXZNqRHYOj4VQrmg2tEqnvKQ3WVr0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal version on pages 16 through 19 supplies the increasing positive integer greedy rule, the seed notation, the full parametric member equivalence and its explicit residue periodicity consequence. Both actual publication languages and the frozen English manuscript preserve these statements. The Lean target includes the same domain, literal least-next-entry rule with three distinct earlier values, both directions of membership, all exceptional values and closed endpoints, and the period equality with the three-index shift. Remarks 18 distinguishes Conjecture 16 from Conjecture 17. Theorem 15 covers three instances, while the later literature repeats the whole conjecture with separate proof credit. All requested clauses are represented.",
+  "source_digest": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8",
+  "target_id": "proposition"
+}
