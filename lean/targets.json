@@ -24,6 +24,30 @@
           "value": "该刻画确定了这一族数列的全部项，列出了初始的例外项，并明确给出了余数列的模数和周期。"
         }
       },
+      "review": {
+        "boundary_cases": "The parameter two is included, the four residue endpoints are included, and the first periodic comparison corresponds to entry g plus five.",
+        "correspondence": {
+          "conclusion": "Membership is equivalent to one of the three exceptional values or a remainder in either closed interval. The tail repeats modulo the specified modulus with the specified shift.",
+          "correspondence": "The first conjunction is the complete printed member equivalence, and the second is its explicit residue periodicity consequence. Recursion count is three less than the one-based entry index.",
+          "definitions": "The reverse chronological list begins with the prescribed seeds. Each step selects the least larger natural number avoiding sums of three distinct earlier values.",
+          "hypotheses": "Every integer g at least two is allowed and the last two seeds differ by exactly one. Membership is tested for every positive integer.",
+          "reviewer": "site-review-Cl3HmjlydI4cABrXZNqRHYOj4VQrmg2tEqnvKQ3WVr0",
+          "scope": "Conjecture 16 is independently numbered. Conjecture 17 has last seed gap at least two and is explicitly distinguished in Remarks 18. Theorem 15 covers only three cases of Conjecture 16.",
+          "source_statement": "Using Walnut to Solve Problems from the OEIS, section 5, Conjecture 16 on printed page 18 and its immediate periodicity sentence, with the greedy rule on page 16 and seed notation on page 17."
+        },
+        "dependencies": "The target imports Mathlib only. Nat.find uses a witness argument for availability of a next entry. The characteristic formula and periodicity remain obligations.",
+        "domains": "Natural numbers with the stated parameter and membership bounds model the positive integer domains. All residue computations have a positive modulus.",
+        "evidence": {
+          "audit_sha256": "90a1ab7826a91dd870afb0784836e3921a2ccb567202445ff84ed39b5f2ffc81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e83085edcf8a88271f4f2bc6da4170377755bf7d951765d657609918bc93e90f"
+        },
+        "nonvacuity": "The seed list is explicit and each extension has a feasible candidate above the sum of any three list members. This supplies a total sequence without assuming its characterization.",
+        "preparer": "site-publication-9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
+        "reviewer": "site-review-Cl3HmjlydI4cABrXZNqRHYOj4VQrmg2tEqnvKQ3WVr0",
+        "source_sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8",
+        "target_digest": "d6490ae26789c063fa4fc8139a73857ddb3125bc8a0d032c78526e2c1ee481c1"
+      },
       "source": {
         "authors": [
           "Wieb Bosma",
@@ -39,7 +63,7 @@
         "revision": "9e4cef382ec5ddb5b66f6c610d829888f6a7befb",
         "sha256": "4585165fefb415ee52f82645d069b12ab717e3b1f60c5f74d7e5fcfa950014b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6490ae26789c063fa4fc8139a73857ddb3125bc8a0d032c78526e2c1ee481c1"
     }
   }
